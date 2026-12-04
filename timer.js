@@ -98,7 +98,7 @@ window.addEventListener("load",()=>{
                         messageAreaElement.innerText=message["flip_preparation"];
                         break;
                     case cookingPhase.high_2:
-                        messageAreaElement.innerText=message["flip_preparation"];
+                        messageAreaElement.innerText=message["flip_preparation_low"];
                         break;
                     case cookingPhase.low_1:
                         messageAreaElement.innerText=message["flip_preparation"];
@@ -135,6 +135,9 @@ window.addEventListener("load",()=>{
                     case cookingPhase.low_2:
                         messageAreaElement.innerText=message["completion"];
                         clearInterval(intervalId);
+                        playButton.disabled=false;
+                        settingsButton.disabled=false;
+                        licenseButton.disabled=false;
                         break;
                 }
                 phase++;
