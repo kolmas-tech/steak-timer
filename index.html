@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ステーキタイマー</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <meta name="description" content="ステーキを焼くためのシンプルなタイマー">
+        <meta property="og:title" content="ステーキタイマー">
+        <meta property="og:description" content="ステーキを焼くためのシンプルなタイマー">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="preload" href="sounds/alarm.mp3" as="audio">
+        <link rel="preload" href="sounds/button.mp3" as="audio">
+        <script src="timer.js"></script>
+    </head>
+    <body>
+        <header>ステーキタイマー</header>
+        <div id="timerDisplay">
+            <div id="remainingTimeText"></div>
+            <div id="messageArea"></div>
+        </div>
+        <div id="controls">
+            <button id="playButton"><img src="icons/play.svg" alt="開始"></button>
+            <button id="settingsButton"><img src="icons/settings.svg" alt="設定"></button>
+            <button id="licenseButton"><img src="icons/license.svg" alt="ライセンス情報"></button>
+        </div>
+        <dialog id="settingsDialog">
+            <form method="dialog">
+                <h1>弱火焼きの設定</h1>
+                <dl>
+                    <dt>片面何秒焼く？（最小設定値：15）</dt>
+                    <dd>
+                        <input type="number" min="15" id="lowDurationInput">
+                    </dd>
+                    <dt>蓋をする？</dt>
+                    <dd>
+                        <select id="lidSelect">
+                            <option value="lid_on">する</option>
+                            <option value="lid_off">しない</option>
+                        </select>
+                    </dd>
+                </dl>
+                <input type="submit" value="設定を閉じる">
+            </form>
+        </dialog>
+        <dialog id="licenseDialog">
+            <p>音源に<a href="https://otologic.jp" target="_blank">OtoLogic</a>の素材を利用しています。これらは<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>でライセンスされています。</p>
+            <p>操作アイコンの画像に<a href="https://fonts.google.com/icons" target="_blank">Google Fontsマテリアルシンボル</a>から取得したものを利用しています。これらは<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank">Apache License 2.0</a>でライセンスされています。</p>
+            <form method="dialog">
+                <input type="submit" value="閉じる">
+            </form>
+        </dialog>
+        <audio src="sounds/alarm.mp3" loop id="alarmSound"></audio>
+        <audio src="sounds/button.mp3" id="buttonSound"></audio>
+    </body>
+</html>
